@@ -4,7 +4,7 @@ Dim po
 Dim Excel, ExcelHoja 
 'variables integer
 Dim a, FilaExcel, x
-'Const n√∫mero de Campos
+'Const n˙mero de Campos
 Const NumCampos = 9
 'variable para guardar los datos de la po
 Dim Comillas
@@ -12,22 +12,22 @@ Comillas = chr(34)
 
 Dim Matriz
 Redim Matriz(10000, NumCampos)
-'variable para guardar los datos y escribirlos despu√©s solo en una celda, A1 o la que desee.
-'de forma an√°loga
+'variable para guardar los datos y escribirlos despuÈs solo en una celda, A1 o la que desee.
+'de forma an·loga
 Dim Datos
 ReDim Datos(10000, NumCampos)
 'variables para nombre de tabla y comillas
 Dim Tabla
 Tabla="Relaciones"
 
-'variable para los campos del √°rbol y de Conceptos que quiera exportar
-'Campos para √°rbol
+'variable para los campos del ·rbol y de Conceptos que quiera exportar
+'Campos para ·rbol
 	Dim Campos
 ReDim Campos(NumCampos + 1)
 Campos(1) = "Nat"
 Campos(2) = "CodSup"
 Campos(3) = "CodInf"
-Campos(4) = "C√≥digo2"
+Campos(4) = "CÛdigo2"
 Campos(5) = "Resumen"
 Campos(6) = "Ud"
 Campos(7) = "CanPres"
@@ -37,44 +37,44 @@ Campos(8) = "Pres"
 	Dim CamposConceptos
 ReDim CamposConceptos(NumCampos + 1)
 CamposConceptos(1) = "Nat"
-CamposConceptos(2) = "C√≥digo"
-CamposConceptos(3) = "C√≥digo2"
+CamposConceptos(2) = "CÛdigo"
+CamposConceptos(3) = "CÛdigo2"
 CamposConceptos(4) = "Resumen"
 CamposConceptos(5) = "Ud"
 CamposConceptos(6) = "Pres"
 
 '### PREGUNTAS PRELIMINARES ###
-'Pregunta al usuario qu√© tabla desea generar
+'Pregunta al usuario quÈ tabla desea generar
 Dim elegirTabla
-elegirTabla = InputBox("1 - √Årbol" & chr(13) & "2 - Conceptos","Tabla o ventana",1)
+elegirTabla = InputBox("1 - ¡rbol" & chr(13) & "2 - Conceptos","Tabla o ventana",1)
 
-'Caso de que sea el √°rbol el elegido en la primera cuesti√≥n, pregunta qu√© tipo de naturalezas devolver
+'Caso de que sea el ·rbol el elegido en la primera cuestiÛn, pregunta quÈ tipo de naturalezas devolver
 If elegirTabla = 1 then	
 	Dim elegirNaturalezas
-	elegirNaturalezas = InputBox("1 - Cap√≠tulos y partidas, naturalezas 4 y 5 " & chr(13) & "2 - Todo", "√Åmbito" , 1)
+	elegirNaturalezas = InputBox("1 - CapÌtulos y partidas, naturalezas 4 y 5 " & chr(13) & "2 - Todo", "¡mbito" , 1)
 End if 
 
 '### COMIENZO DEL PROCESO ###
 'Instancia de la po de Presto
 Set po = GetObject("", "Presto.App.18") 
 With po
-	'Bloqueo de la pantalla de Presto mientras dure la ejecuci√≥n, al final deber√° desbloquearla con la instrucci√≥n contraria
-	'Es especialmente necesario si se van a insertar datos en la po, pues la velocidad de ejecuci√≥n se incrementa mucho
+	'Bloqueo de la pantalla de Presto mientras dure la ejecuciÛn, al final deber· desbloquearla con la instrucciÛn contraria
+	'Es especialmente necesario si se van a insertar datos en la po, pues la velocidad de ejecuciÛn se incrementa mucho
 	.SetupdateScreen(0)
 
 	If elegirTabla = 1 then  
-		'asignaci√≥n a la primera fila de datos de los nombres de los campos
-		'n√≥tese que la primera columna de datos es la 0, es decir, Campos empieza por 0
+		'asignaciÛn a la primera fila de datos de los nombres de los campos
+		'nÛtese que la primera columna de datos es la 0, es decir, Campos empieza por 0
 		For Campo = 0 to NumCampos
 			Datos(0, Campo) = Campos(Campo + 1)
 		Next
-		'recorre el √°rbol por niveles, llamando al SubProceso que se encuentra encapsulado m√°s adelante
+		'recorre el ·rbol por niveles, llamando al SubProceso que se encuentra encapsulado m·s adelante
 		Recorre
 	End If
 
 	If elegirTabla = 2 then
-		'asignaci√≥n a la primera fila de datos de los nombres de los campos
-		'n√≥tese que la primera columna de datos es la 0, es decir, Campos empieza por 0
+		'asignaciÛn a la primera fila de datos de los nombres de los campos
+		'nÛtese que la primera columna de datos es la 0, es decir, Campos empieza por 0
 		For Campo = 0 to NumCampos
 			Datos(0, Campo) = CamposConceptos(Campo + 1)
 		Next
@@ -89,27 +89,27 @@ With po
 	With Excel
 		'agrega una hoja al libro
 		.Workbooks.Add()
-		'referencia a la primera hoja, (Sheets en ingl√©s)
+		'referencia a la primera hoja, (Sheets en inglÈs)
 		set ExcelHoja = .Sheets(1)
-		'se bloquea la visualizaci√≥n de la pantalla de Excel, para agilizar
+		'se bloquea la visualizaciÛn de la pantalla de Excel, para agilizar
 		.Visible = False
 		.Application.ScreenUpdating=False
-		'se empieza a escribir en la fila 2, para escribir los t√≠tulos en la primera
+		'se empieza a escribir en la fila 2, para escribir los tÌtulos en la primera
 		FilaExcel = 2
-		'formato texto para que los c√≥digos aunque sean num√©ricos se escriban como textos
+		'formato texto para que los cÛdigos aunque sean numÈricos se escriban como textos
 		If FilaExcel>0 and x>0 then
 		ExcelHoja.Range("B" & FilaExcel & ":C" & x).NumberFormat = "@"
 		End if 
 		
 		If elegirTabla = 1 then
-			'Recorre la variable Matriz, donde ya est√° le√≠do el √°rbol de la po
+			'Recorre la variable Matriz, donde ya est· leÌdo el ·rbol de la po
 			For x_ = 0 To x
 
 				If elegirNaturalezas = 1 then
-					'si la naturaleza del superior es 255, 0, o 4 (cap√≠tulos) y la naturaleza es menor o igual a 5,
-					'o sea cap√≠tulos y partidas que cuelgan de cap√≠tulos:
+					'si la naturaleza del superior es 255, 0, o 4 (capÌtulos) y la naturaleza es menor o igual a 5,
+					'o sea capÌtulos y partidas que cuelgan de capÌtulos:
 					If (Matriz(x_,0)=255 or Matriz(x_,0)=0 or Matriz(x_,0)=4) And Matriz(x_,1)<=5 then
-						'asignaci√≥n a la variable Datos
+						'asignaciÛn a la variable Datos
 						For Campo = 1 to NumCampos
 							Datos(a+1, Campo-1 )= Matriz(x_, Campo)
 						Next
@@ -138,9 +138,9 @@ With po
 			Next 
 		End if
 
-		'se escribe de una vez en la celda indicada toda la informaci√≥n de la variable Datos
+		'se escribe de una vez en la celda indicada toda la informaciÛn de la variable Datos
 		if a>0 then ExcelHoja.Range("A" & 1).Resize(a, 8) = Datos
-		'negrita para los cap√≠tulos
+		'negrita para los capÌtulos
 		For f=1 to x
 		If Datos(f, 0) = 4 then
 			ExcelHoja.Range("A" & f +1 & ":H" & f + 1 ).Font.Bold = True
@@ -148,7 +148,7 @@ With po
 		Next 
 		'ajuste del ancho de columnas en Excel
 		ExcelHoja.Columns("A:I").EntireColumn.AutoFit
-		'formato num√©rico para Pres
+		'formato numÈrico para Pres
 		ExcelHoja.Range("H1:H" & x+1).NumberFormat = "#,##0.00"
 		'se hace visible el libro de Excel
 		.Application.ScreenUpdating=True
@@ -238,13 +238,13 @@ End Sub
 Sub Lee(n)
 	With po
 		'naturaleza del superior
-		'es importante leerlo porque si se muestran las partidas, deben mostrarse, normalmente, las que cuelgan directamente de cap√≠tulos y no las subpartidas
-		Matriz(x, 0) = .EvalNum("Conceptos[C√≥digo==" & Comillas & .EvalStr("Relaciones.CodSup") & Comillas & "].Nat")
+		'es importante leerlo porque si se muestran las partidas, deben mostrarse, normalmente, las que cuelgan directamente de capÌtulos y no las subpartidas
+		Matriz(x, 0) = .EvalNum("Conceptos[CÛdigo==" & Comillas & .EvalStr("Relaciones.CodSup") & Comillas & "].Nat")
 		'otros Campos 
 		Matriz(x, 1) = .GetFieldNum("Conceptos.Nat")
 		Matriz(x, 2) = .GetFieldStr("Relaciones.CodSup")
-		Matriz(x, 3) = .GetFieldStr("Conceptos.C√≥digo")
-		Matriz(x, 4) = .GetFieldStr("Conceptos.C√≥digo2")
+		Matriz(x, 3) = .GetFieldStr("Conceptos.CÛdigo")
+		Matriz(x, 4) = .GetFieldStr("Conceptos.CÛdigo2")
 		Matriz(x, 5) = .GetFieldStr("Conceptos.Resumen")
 		Matriz(x, 6) = .GetFieldStr("Conceptos.Ud")
 		Matriz(x, 7) = .GetFieldNum("Relaciones.CanPres")
@@ -256,25 +256,25 @@ End sub
 Sub Conceptos()
 	With po
 		'recorre la tabla de Conceptos
-		'si desea filtrarlo por una naturaleza, cambie la m√°scara por el n√∫mero de naturaleza correspondiente
-		'4 Cap√≠tulos
+		'si desea filtrarlo por una naturaleza, cambie la m·scara por el n˙mero de naturaleza correspondiente
+		'4 CapÌtulos
 		'5 partidas
 		'6 Mano de po
 		'7 Maquinaria
 		'8 Materiales
 		'9 Auxiliares
 		'...
-		'para filtrarlo por un rango de naturalezas debe usar el argumento selecci√≥n, a la derecha de la m√°scara
+		'para filtrarlo por un rango de naturalezas debe usar el argumento selecciÛn, a la derecha de la m·scara
 		'por ejemplo:
 		'.SetElement 1,"Conceptos", "Conceptos.Nat", """*""", Conceptos.Nat>=6 And Conceptos.Nat <=9
-		'Nota: la m√°scara, al ser una clave primaria, es m√°s eficiente, es decir, que si solo desea mostrar una naturaleza, use la m√°scara y no una selecci√≥n
+		'Nota: la m·scara, al ser una clave primaria, es m·s eficiente, es decir, que si solo desea mostrar una naturaleza, use la m·scara y no una selecciÛn
 		.SetUpdateScreen(0)
 		.SetElement 1,"Conceptos", "Conceptos.Nat", """*"""
 		'inicio bucle
 		While .GetElement(1)=0
 			Matriz(x, 1) = .GetFieldNum("Conceptos.Nat")
-			Matriz(x, 2) = .GetFieldStr("Conceptos.C√≥digo")
-			Matriz(x, 3) = .GetFieldStr("Conceptos.C√≥digo2")
+			Matriz(x, 2) = .GetFieldStr("Conceptos.CÛdigo")
+			Matriz(x, 3) = .GetFieldStr("Conceptos.CÛdigo2")
 			Matriz(x, 4) = .GetFieldStr("Conceptos.Resumen")
 			Matriz(x, 5) = .GetFieldStr("Conceptos.Ud")
 			Matriz(x, 6) = .GetFieldNum("Conceptos.Pres")
